@@ -1,0 +1,192 @@
+/* Application de la police Nunito sur tout le site */
+body {
+    font-family: 'Nunito', sans-serif;
+    background-color: #fcfaff; /* Fond violet très clair */
+}
+
+/* Style du bouton 3D "Slot Carnival" */
+.btn-3d-orange {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    font-size: 1.125rem; /* 18px */
+    font-weight: 800; /* ExtraBold */
+    color: white;
+    background-color: #f97316; /* orange-500 */
+    border: none;
+    border-bottom: 4px solid #ea580c; /* orange-600 */
+    border-radius: 0.75rem; /* 12px */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    transition: all 0.15s ease-in-out;
+    transform: translateY(0);
+}
+.btn-3d-orange:hover {
+    background-color: #fb923c; /* orange-400 */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px -1px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+}
+.btn-3d-orange:active {
+    background-color: #f97316; /* orange-500 */
+    transform: translateY(1px);
+    border-bottom-width: 2px;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* Animation pour les pièces qui tournent */
+@keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+    animation: spin-slow 5s linear infinite;
+}
+
+/* Animation "rebond" */
+@keyframes bounce-slow {
+    0%, 100% { transform: translateY(-5%); }
+    50% { transform: translateY(0); }
+}
+.animate-bounce-slow {
+    animation: bounce-slow 2s ease-in-out infinite;
+}
+
+/* Styles pour FAQ ouvert/fermé */
+.faq-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+}
+
+/* Styles pour le menu burger mobile */
+#mobile-menu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+#mobile-menu.menu-open {
+    max-height: 300px;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+/* Animation du bouton burger */
+#mobile-menu-button.active .burger-line-1 {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+#mobile-menu-button.active .burger-line-2 {
+    opacity: 0;
+}
+
+#mobile-menu-button.active .burger-line-3 {
+    transform: rotate(-45deg) translate(7px, -6px);
+}
+
+/* Smooth scroll pour les ancres */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Styles adaptatifs pour les cartes casino */
+@media (max-width: 767px) {
+    /* Mobile: centrer le contenu */
+    .casino-card-info {
+        text-align: center;
+    }
+    
+    .casino-card-info h3,
+    .casino-card-info .rating,
+    .casino-card-info .tags {
+        justify-content: center;
+    }
+    
+    /* Bonus block - s'adapte à la largeur de l'écran avec margin auto */
+    .casino-bonus-block {
+        max-width: calc(100% - 2rem);
+        margin: auto;
+        width: calc(100% - 2rem);
+    }
+    
+    /* Также для блоков с прямыми классами (на случай если класс casino-bonus-block не применен) */
+    .bg-green-100.flex-shrink-0 {
+        margin: auto;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    /* Tablette: restructuration en colonne */
+    .casino-card {
+        flex-direction: column;
+        position: relative;
+    }
+    
+    /* En-tête: Numéro et Logo côte à côte */
+    .casino-rank {
+        width: 100% !important;
+        border-radius: 0.75rem 0.75rem 0 0 !important;
+        padding: 1rem !important;
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        position: relative;
+        order: 1;
+    }
+    
+    .casino-rank span {
+        font-size: 2.5rem !important;
+    }
+    
+    /* Logo positionné à droite du numéro dans le header */
+    .casino-card .casino-logo {
+        position: absolute !important;
+        right: 1rem;
+        top: 0.5rem;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        padding: 0.5rem !important;
+        width: auto !important;
+        height: auto !important;
+        order: 1;
+        z-index: 10;
+        background: transparent;
+    }
+    
+    .casino-card .casino-logo img {
+        width: 80px !important;
+        height: 48px !important;
+    }
+    
+    /* Contenu central: Informations */
+    .casino-info {
+        width: 100%;
+        text-align: center;
+        padding: 1.5rem 1rem !important;
+        order: 2;
+    }
+    
+    .casino-info .rating,
+    .casino-info .tags {
+        justify-content: center;
+    }
+    
+    /* Bonus block */
+    .casino-bonus {
+        width: calc(100% - 2rem) !important;
+        max-width: 100% !important;
+        margin: 0 auto 1rem auto !important;
+        order: 3;
+    }
+    
+    /* Bouton en bas */
+    .casino-button {
+        width: 100%;
+        border-radius: 0 0 0.75rem 0.75rem !important;
+        padding: 1.5rem !important;
+        order: 4;
+    }
+}
+
